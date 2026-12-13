@@ -80,7 +80,3 @@ gcc main.c lexer.c -o lexer
 <p align="center"><img src="assets/learning.svg" width="100%" alt="Seven learning outcomes: how lexical analysis works in a compiler, how source code becomes tokens, how keywords and identifiers differ, how number formats are validated, how operators are identified by length, how comments and whitespace are handled, and how file handling and character processing combine in a C application."></p>
 
 <img src="assets/divider.svg" width="100%" alt="">
-
-<p align="center">
-  <img src="assets/footer.svg" width="100%" alt="Footer with animated waves: Anoop N P, Lexical Analyzer in C.">
-</p>
