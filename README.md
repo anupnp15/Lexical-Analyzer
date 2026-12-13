@@ -2,13 +2,6 @@
   <img src="assets/banner.svg" width="100%" alt="Lexical Analyzer in C: first phase of a compiler, by Author Name. Reads input.c character by character, classifies tokens and reports line numbers and invalid tokens.">
 </p>
 
-<p align="center">
-  <a href="lexer.c">Source code</a> &nbsp;&bull;&nbsp;
-  <a href="#overview">Demo output</a> &nbsp;&bull;&nbsp;
-  <a href="#how-to-run">Compile and run</a> &nbsp;&bull;&nbsp;
-  <a href="https://github.com/YOUR-USERNAME">Author</a>
-</p>
-
 <img src="assets/divider.svg" width="100%" alt="">
 
 ## Overview
@@ -24,53 +17,6 @@ A lexical analyzer is the first phase of a compiler: it reads source code charac
 ## Why This Project
 
 <p align="center"><img src="assets/why.svg" width="100%" alt="Three cards. The problem it solves: raw source text must be split into classified tokens, with whitespace and comments removed and malformed input detected. Why this project: it makes the first compiler phase concrete in plain C. Where to use it: compiler design coursework, C practice, and as a starting point for later compiler phases."></p>
-
-<details>
-<summary><strong>Core logic (simplified excerpt)</strong></summary>
-
-<br>
-
-Simplified for readability. The real `lexer.c` also handles comments, the dot character, multi-character operators and all error reporting, and its helper names and signatures differ.
-
-```c
-void lexer(const char *filename)
-{
-    FILE *fp = fopen(filename, "r");
-    if (fp == NULL)
-    {
-        printf("Unable to open file\n");
-        return;
-    }
-
-    int ch, line = 1;
-
-    while ((ch = fgetc(fp)) != EOF)
-    {
-        if (ch == '\n')
-            line++;                           /* track line numbers          */
-        else if (isspace(ch))
-            continue;                         /* ignore whitespace           */
-        else if (ch == '#')
-            read_directive(fp, line);         /* #include, #define           */
-        else if (ch == '"' || ch == '\'')
-            read_literal(fp, ch, line);       /* string or character literal */
-        else if (isdigit(ch))
-            read_number(fp, ch, line);        /* validate numeric constants  */
-        else if (isalpha(ch) || ch == '_')
-            read_identifier(fp, ch, line);    /* keyword or identifier       */
-        else if (is_operator_char(ch))
-            read_operator(fp, ch, line);      /* comments and operators      */
-        else if (is_special_symbol(ch))
-            printf("Line %d: %c -> Special Symbol\n", line, ch);
-        else
-            printf("Line %d: %c -> Unknown character\n", line, ch);
-    }
-
-    fclose(fp);
-}
-```
-
-</details>
 
 <img src="assets/divider.svg" width="100%" alt="">
 
@@ -136,5 +82,5 @@ gcc main.c lexer.c -o lexer
 <img src="assets/divider.svg" width="100%" alt="">
 
 <p align="center">
-  <img src="assets/footer.svg" width="100%" alt="Footer with animated waves: Author Name, Lexical Analyzer in C.">
+  <img src="assets/footer.svg" width="100%" alt="Footer with animated waves: Anoop N P, Lexical Analyzer in C.">
 </p>
