@@ -149,7 +149,7 @@ Line 42: } -> Special Symbol
 
 int main()
 {
-    lexer("input.c");
+    lexer("source_code/input.c");
 
     return 0;
 }

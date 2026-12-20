@@ -69,8 +69,8 @@ A lexical analyzer is the first phase of a compiler: it reads source code charac
 Place the file to analyze in the project directory as `input.c`, then compile and run:
 
 ```bash
-gcc main.c lexer.c -o lexer
-./lexer
+make
+./lexer.exe
 ```
 
 <img src="assets/divider.svg" width="100%" alt="">
